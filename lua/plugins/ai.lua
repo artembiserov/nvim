@@ -19,6 +19,9 @@ return {
       },
       cli = {
         tools = {
+          opencode = {
+            cmd = { "opencode" },
+          },
           claude = {
             cmd = { "claude" },
             env = {
@@ -33,11 +36,19 @@ return {
               CLAUDE_CODE_AUTO_COMPACT_WINDOW = "786432",
             },
           },
-          opencode = {
-            cmd = { "opencode" },
-          },
         },
       },
     },
+    config = function(_, opts)
+      require("sidekick").setup(opts)
+      -- opencode v2 держит общий фоновый сервер (`opencode serve --service`), который слушает порт.
+      -- sidekick принимает его за запущенный TUI opencode (так было в v1) и добавляет
+      -- в список как external-сессию. Открыть такую сессию нельзя, поэтому выбор
+      -- пункта "opencode 87681" ничего не делает. Убираем этот backend, чтобы в
+      -- списке оставались только реальные TUI (они стартуют в терминале sidekick).
+      local Session = require("sidekick.cli.session")
+      Session.setup() -- загружает tools и регистрирует backend opencode
+      Session.backends.opencode = nil
+    end,
   },
 }

@@ -22,6 +22,9 @@ return {
           opencode = {
             cmd = { "opencode" },
           },
+          aider = {
+            cmd = { "aider", "--model", "deepseek/deepseek-flash" },
+          },
         },
       },
     },
